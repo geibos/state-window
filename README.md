@@ -67,6 +67,10 @@ Only a mixed span crossing the left edge needs an estimate. Its retained part is
 
 For `N` states, width `W` and resolution `R`, storage grows on demand with a conservative bound of `64 + 2 × ceil(W / R) + 2` retained checkpoints, each holding `N` durations and a timestamp. Beyond the initial exact history, the sum of two consecutive gaps between retained checkpoints exceeds `R`. Choose a coarser resolution to reduce memory. State changes and snapshots take O(N) time plus amortized eviction. No work runs between calls.
 
+## Origins
+
+`state-window` grew out of [code-paint](https://github.com/geibos/code-paint), a distributed pixel-painting client. We wanted to know how much of the last minute at least one worker spent waiting for work, and why. The [original tracker](https://github.com/geibos/code-paint/blob/c12df7b152fbde129d30b0600717ac2795b40898/crates/app/src/runtime/waits.rs) timed state transitions so the dashboard's refresh rate couldn't skew the result. This crate lets you choose your own states, window width and time resolution.
+
 ## Documentation
 
 Read the [API reference](https://docs.rs/state-window) or run `cargo doc --no-deps --open` locally. `cargo test` runs the example and the regression suite. Contributors can run `just verify` with rustfmt, Clippy and [easy-peasy-rust](https://github.com/skatromb/easy-peasy-rust) 1.99.6 on Rust 1.99. The library itself targets Rust 1.85 or newer.
